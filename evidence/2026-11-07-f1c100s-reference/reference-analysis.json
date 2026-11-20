@@ -21,7 +21,7 @@
           "-ffunction-sections",
           "-std=gnu99",
           "-I",
-          "C:\\Users\\nandi\\Documents\\Codex\\2026-11-04\\new-chat-2\\references\\f1c100s\\nminaylov__F1C100s_projects\\f1c100s\\drivers\\inc"
+          "<home>\\Documents\\Codex\\2026-11-04\\new-chat-2\\references\\f1c100s\\nminaylov__F1C100s_projects\\f1c100s\\drivers\\inc"
         ]
       },
       {
@@ -41,7 +41,7 @@
           "-ffunction-sections",
           "-std=gnu99",
           "-I",
-          "C:\\Users\\nandi\\Documents\\Codex\\2026-11-04\\new-chat-2\\references\\f1c100s\\nminaylov__F1C100s_projects\\f1c100s\\drivers\\inc"
+          "<home>\\Documents\\Codex\\2026-11-04\\new-chat-2\\references\\f1c100s\\nminaylov__F1C100s_projects\\f1c100s\\drivers\\inc"
         ]
       },
       {
@@ -61,7 +61,7 @@
           "-ffunction-sections",
           "-std=gnu99",
           "-I",
-          "C:\\Users\\nandi\\Documents\\Codex\\2026-11-04\\new-chat-2\\references\\f1c100s\\nminaylov__F1C100s_projects\\f1c100s\\drivers\\inc"
+          "<home>\\Documents\\Codex\\2026-11-04\\new-chat-2\\references\\f1c100s\\nminaylov__F1C100s_projects\\f1c100s\\drivers\\inc"
         ]
       },
       {
@@ -81,7 +81,7 @@
           "-ffunction-sections",
           "-std=gnu99",
           "-I",
-          "C:\\Users\\nandi\\Documents\\Codex\\2026-11-04\\new-chat-2\\references\\f1c100s\\nminaylov__F1C100s_projects\\f1c100s\\drivers\\inc"
+          "<home>\\Documents\\Codex\\2026-11-04\\new-chat-2\\references\\f1c100s\\nminaylov__F1C100s_projects\\f1c100s\\drivers\\inc"
         ]
       },
       {
@@ -101,7 +101,7 @@
           "-ffunction-sections",
           "-std=gnu99",
           "-I",
-          "C:\\Users\\nandi\\Documents\\Codex\\2026-11-04\\new-chat-2\\references\\f1c100s\\nminaylov__F1C100s_projects\\f1c100s\\drivers\\inc"
+          "<home>\\Documents\\Codex\\2026-11-04\\new-chat-2\\references\\f1c100s\\nminaylov__F1C100s_projects\\f1c100s\\drivers\\inc"
         ]
       }
     ]

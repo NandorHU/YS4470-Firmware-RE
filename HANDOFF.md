@@ -13,7 +13,7 @@ Release: https://github.com/NandorHU/YS4470-Firmware-RE/releases/tag/v1.0
 
 The README and PROJECT-STATUS.md describe the goal, current implementation, research addresses, and next steps.
 
-I installed and tested the 1.0 continuous build. A complete 16 MiB readback matched the intended image byte for byte, and the build works well on the tested device. The physical verification record is in evidence/physical-install-1.0.json. Earlier offline manifests retain their creation-time status.
+The 1.0 continuous build was installed and tested. A complete 16 MiB readback matched the intended image byte for byte, and the build works well on the tested device. The physical verification record is in evidence/physical-install-1.0.json. Earlier offline manifests retain their creation-time status.
 
 Measurement speed takes priority over continuous sound. The patch adds no sleep or extra measurement command and retains the core Beta3 timing and display optimizations. Objective physical latency measurements are still needed. A separate timed-tone fallback remains available.
 
