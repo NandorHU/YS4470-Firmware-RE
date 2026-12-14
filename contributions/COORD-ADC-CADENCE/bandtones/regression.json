@@ -1,0 +1,160 @@
+{
+ "beta6": "da35f4968038801ddfe5d3528fb45d59df644ee80350a940e8c76a9e8d264c01",
+ "beta7": "4bbe238926b32bd2fc0e73218b720ba00745e7280f7a8c1f68b0f8a6cf7b9fc2",
+ "paired_runs": 69,
+ "guard_cases": 28,
+ "compared_events": {
+  "renderer": 964,
+  "request": 2943,
+  "accepted": 2637,
+  "setup": 105
+ },
+ "tone_start_differences": [
+  {
+   "case": "v1/short",
+   "beta6": [
+    225,
+    255
+   ],
+   "beta7": [
+    225,
+    255,
+    265
+   ]
+  },
+  {
+   "case": "v2/short",
+   "beta6": [
+    225,
+    255
+   ],
+   "beta7": [
+    225,
+    255,
+    265
+   ]
+  },
+  {
+   "case": "v3/short",
+   "beta6": [
+    205
+   ],
+   "beta7": [
+    205,
+    225,
+    235,
+    255,
+    265
+   ]
+  },
+  {
+   "case": "v4/short",
+   "beta6": [
+    205
+   ],
+   "beta7": [
+    205,
+    225,
+    235,
+    255,
+    265
+   ]
+  },
+  {
+   "case": "v3/short_linear",
+   "beta6": [
+    205
+   ],
+   "beta7": [
+    205,
+    235,
+    255
+   ]
+  },
+  {
+   "case": "v4/short_linear",
+   "beta6": [
+    205
+   ],
+   "beta7": [
+    205,
+    235,
+    255
+   ]
+  },
+  {
+   "case": "v1/led",
+   "beta6": [],
+   "beta7": [
+    265
+   ]
+  },
+  {
+   "case": "v2/led",
+   "beta6": [],
+   "beta7": [
+    265
+   ]
+  },
+  {
+   "case": "v3/led",
+   "beta6": [
+    205
+   ],
+   "beta7": [
+    205,
+    265
+   ]
+  },
+  {
+   "case": "v4/led",
+   "beta6": [
+    205
+   ],
+   "beta7": [
+    205,
+    265
+   ]
+  },
+  {
+   "case": "v1/schottky",
+   "beta6": [
+    225
+   ],
+   "beta7": [
+    225,
+    325
+   ]
+  },
+  {
+   "case": "v2/schottky",
+   "beta6": [
+    225
+   ],
+   "beta7": [
+    225,
+    325
+   ]
+  },
+  {
+   "case": "v3/schottky",
+   "beta6": [
+    205
+   ],
+   "beta7": [
+    205,
+    325
+   ]
+  },
+  {
+   "case": "v4/schottky",
+   "beta6": [
+    205
+   ],
+   "beta7": [
+    205,
+    325
+   ]
+  }
+ ]
+}

@@ -6,7 +6,7 @@ import tkinter as tk
 from tkinter import ttk,filedialog,messagebox
 from engine import Engine,FelTransport,save_bytes,save_json,patch
 from firmware_package import read_package
-VERSION='2.0.0-beta.6-v2v4'
+VERSION='2.0.0-beta.7'
 ZADIG_SHA='4ecaa95df3da3621486a043aef8b3050b8bafe7c901402871e816229ef82039b'
 def resources():return Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parents[1]/'work/easy-installer/resources'))
 def portable_folder():

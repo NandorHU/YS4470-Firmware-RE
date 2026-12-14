@@ -52,12 +52,12 @@ def main():
     for p in (ROOT/'contributions/COORD-DIODE-VOLUME').iterdir():
         if p.is_file() and p.suffix in ('.py','.s','.md','.json'):
             source_files.append((p, 'source/'+p.relative_to(ROOT).as_posix()))
-    for p in [*(ROOT/'contributions/COORD-ADC-CADENCE/ownprotocol').iterdir(), *(ROOT/'contributions/COORD-ADC-CADENCE/diodefixed').iterdir(), *(ROOT/'contributions/COORD-ADC-CADENCE/vprofiles').iterdir()]:
+    for p in [*(ROOT/'contributions/COORD-ADC-CADENCE/ownprotocol').iterdir(), *(ROOT/'contributions/COORD-ADC-CADENCE/diodefixed').iterdir(), *(ROOT/'contributions/COORD-ADC-CADENCE/vprofiles').iterdir(), *(ROOT/'contributions/COORD-ADC-CADENCE/bandtones').iterdir()]:
         if p.is_file() and p.suffix in ('.py','.s','.md','.json','.txt'):
             source_files.append((p, 'source/'+p.relative_to(ROOT).as_posix()))
     lock=json.loads((HERE/'dependencies.lock.json').read_text());source_files.extend((WORK/'downloads'/r['name'],'third-party-sources/'+r['name'])for r in lock['sources'])
     archive(out/f'YS4470-Installer-{VERSION}-Sources.zip',source_files)
-    with (out/'YS4470-E2-V3.8-v2v4.ysfw').open('xb') as stream:
+    with (out/'YS4470-E2-V3.8-beta7.ysfw').open('xb') as stream:
         stream.write(firmware.read_bytes())
     checks=[]
     for p in sorted(out.iterdir()):

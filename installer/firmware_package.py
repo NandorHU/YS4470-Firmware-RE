@@ -28,6 +28,8 @@ EXPERIMENTAL_V38 = frozenset({
     "f477c1acf54704817410c165f495d7c48db007e14160bda08aff9c5e0d57b497",
     # Beta Diode v2/v4 only (beta.6, ARM-tested 2026-11-20).
     "da35f4968038801ddfe5d3528fb45d59df644ee80350a940e8c76a9e8d264c01",
+    # beta.7: value-band pitches, main current/mAh correction, diode defaults (ARM-tested 2026-12-10).
+    "4bbe238926b32bd2fc0e73218b720ba00745e7280f7a8c1f68b0f8a6cf7b9fc2",
     "884c39524942cf42580b52c0ce3ed8b33dab8d8fc4d3addd6266d1c9831c551e",
     "9890a3c671987b0aa75a505e4f389532ca102f9dcf306394daa45a9328bc91e1",
     "b04fb5bca7a052abfc5b1621bf50e03fd4f8116bf5cef849f1994e44d4b603b1",

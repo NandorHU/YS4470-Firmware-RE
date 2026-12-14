@@ -1,15 +1,29 @@
-YS-4470 beta.6 (v2/v4) — gyors útmutató
+YS-4470 beta.7 — gyors útmutató
 
 1. Indítsd el a YS4470-Installer.exe-t. A firmware már előre ki van választva.
 2. Csatlakoztass egy YS-4470-et FEL módban adatátvitelre alkalmas USB-kábellel.
 3. Install selected firmware in FEL mode, megerősítés, majd várd meg a Verified successfully jelzést.
-4. Indítsd újra a műszert. Dióda módban a Beta Diode gomb: v2 ↔ v4 (bekapcsoláskor v2).
+4. Indítsd újra a műszert.
 
-  v2    fix méréshatár + a chip gyors módja (68 0a) + gyors lekérdezés
-  v4    v2 + "hang előbb": rövidzárnál a hang érintéskor indul; diódánál/LED-nél rövid csippanás
+Hangmagasság érték szerint (ellenállás: ohm, dióda: mV)
+  0–50        2640 Hz (legmagasabb)
+  50–100      1980 Hz
+  100–300     1485 Hz
+  300–1000    1100 Hz
+  1k–10k       825 Hz
+  10k–100k     620 Hz   (csak ellenállás)
+  100k felett  465 Hz   (csak ellenállás)
 
-Ha rossz értéket vagy OL-t látsz, lépj ki a dióda módból és vissza, vagy telepítsd vissza a
-beta.5-öt / beta.4-et / az automatikus mentést.
+  Dióda: 100 mV alatt folyamatos hang, felette egy csippanás; 700 mV felett (pl. LED) is csippan.
+  Ellenállás: érintésenként, illetve új sávba lépéskor egy csippanás. OL: nincs hang.
+  Az ellenállásmérés hangereje a műszer általános hangereje, a diódáé a dióda képernyő Volume értéke.
+
+Alapértékek: dióda módba lépéskor highspeedv2 be; bekapcsoláskor Beta Diode v2, dióda hangerő 30%.
+
+Árammérés: a 3-as méréshatár szorzója és a nullázás mintánként egyszer érvényesül, ezért a mAh-számláló,
+a kijelző és a szkópképernyő ugyanazt az áramot használja.
+
+Ha hibát látsz, telepítsd vissza a beta.6-ot vagy az automatikus mentést.
 
 Az EXE önmagában is működik (a firmware benne van). FEL eszköz nem látszik: USB driver setup,
 majd az 1F3A:EFE8 eszközhöz WinUSB. A mentések a helyi gépen maradnak.

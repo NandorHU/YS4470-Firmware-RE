@@ -1,21 +1,16 @@
-# YS-4470 Windows installer 2.0.0-beta.6-v2v4
+# YS-4470 Windows installer 2.0.0-beta.7
 
-Open YS4470-Installer.exe on its own, even from Downloads. The embedded V3.8 E2 package is selected
-automatically. Connect one meter in FEL mode and choose Install; writes need the user's explicit action.
+Based on beta.6 (v2/v4). Owner hardware report 2026-12-14: works well on a real YS-4470 (qualitative; current accuracy was not measured against a reference).
 
-The Beta Diode button now alternates **v2 ↔ v4**; v2 is active after power-on. Both use the
-ownprotocol polling and the diode fixed range (`59 00` instead of `5a`), and configure the diode
-function with the additional chip command `68 0a` (modelled on the factory Fast CONT `68 07`).
-- v2: fast chip mode only.
-- v4: v2 + "tone first": the short tone starts at contact and stays while the reading falls towards
-  0 V; it stops when the decay settles at a junction level (brief chirp for diodes/LEDs).
-Base/v1/v3 code paths remain in the image (tested) but cannot be selected.
+- Tone pitch by value band in the diode test and in resistance mode: below 50 / 100 / 300 / 1000 / 10k / 100k / above
+  (mV or ohm) = 2640 / 1980 / 1485 / 1100 / 825 / 620 / 465 Hz, with 1/16 hysteresis.
+  Diode: held tone below 100 mV, one beep above, now also at 700 mV and more. Resistance: one beep per contact or new band.
+- Defaults: Highspeed on when the diode test is entered, Beta Diode v2, diode volume 30 %.
+- Main current: the range-3 factor (4.6) and the zero offset are applied once per sample, before the value is stored.
+  The display callback no longer rewrites the shared value. mAh, display and scope screen use the same current.
+- The range calibration register is always written to the main meter (0x82).
 
-User report on hardware (beta.5, 2026-11-20): v2 and v4 rated excellent.
-
-Application SHA-256 da35f4968038801ddfe5d3528fb45d59df644ee80350a940e8c76a9e8d264c01.
-Installing beta.5/beta.4 or the automatic backup restores previous firmware.
+Application SHA-256 4bbe238926b32bd2fc0e73218b720ba00745e7280f7a8c1f68b0f8a6cf7b9fc2.
+Installing beta.6 or the automatic backup restores previous firmware.
 Safety chain unchanged: family check, two matching backups, application sectors only, full readback.
-Validation: ARM926 replays (v2/v4 cycle, toggle callback and boot default, Base = E2, v1 = beta.4,
-68 0a configuration and profile-switch reconfiguration, tone-first on 7 synthetic decays, rearm guards),
-simulated install/update/restore including upgrade from beta.5, compiled EXE self-tests.
+Validation: contributions/COORD-ADC-CADENCE/bandtones/validation.json (ARM926 emulation, synthetic timing).

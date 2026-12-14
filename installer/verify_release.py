@@ -15,7 +15,7 @@ def main():
     report['simulated_transport_tests_passed']=result.testsRun;report['simulation_test_log']=capture.getvalue()
     with zipfile.ZipFile(WORK/f'release/YS4470-Installer-{VERSION}-Windows-x64.zip')as z:
         assert 'YS4470-Installer.exe'in z.namelist()
-        assert z.read('firmware/firmware.ysfw') == (WORK/'release/YS4470-E2-V3.8-v2v4.ysfw').read_bytes()
+        assert z.read('firmware/firmware.ysfw') == (WORK/'release/YS4470-E2-V3.8-beta7.ysfw').read_bytes()
         assert 'licenses/PyInstaller-COPYING.txt'in z.namelist()and 'licenses/Tcl-8.6.15-license.terms'in z.namelist()
         assert not any('backup-before'in n or 'target-full'in n for n in z.namelist())
     # Launch the extracted EXE from a different working directory without an
@@ -35,7 +35,7 @@ def main():
         import shutil
         isolated = Path(temp) / 'Downloads alone'
         isolated.mkdir()
-        lone_exe = isolated / 'YS4470-v2v4-Standalone.exe'
+        lone_exe = isolated / 'YS4470-beta7-Standalone.exe'
         shutil.copy2(extracted/'YS4470-Installer.exe', lone_exe)
         lone_report = Path(temp) / 'standalone-package.json'
         subprocess.run([str(lone_exe),'--self-test-report',str(lone_report)],
@@ -51,6 +51,8 @@ def main():
         assert 'source/contributions/COORD-ADC-CADENCE/diodefixed/candidate_adapter.py' in sources.namelist()
         assert 'source/contributions/COORD-ADC-CADENCE/vprofiles/vprofiles.s' in sources.namelist()
         assert 'source/contributions/COORD-ADC-CADENCE/vprofiles/test_vprofiles.py' in sources.namelist()
+        for name in ('bandtones.s', 'build_bandtones.py', 'test_bandtones.py'):
+            assert 'source/contributions/COORD-ADC-CADENCE/bandtones/' + name in sources.namelist()
     from PyInstaller.archive.readers import CArchiveReader
     names=set(CArchiveReader(str(WORK/'dist/YS4470-Installer.exe')).toc)
     expected=['python312.dll','_tkinter.pyd','tcl86t.dll','tk86t.dll','VCRUNTIME140.dll',
@@ -60,9 +62,9 @@ def main():
     missing=[n for n in expected if n.replace('\\','/').lower()not in normalized]
     if missing:raise RuntimeError('Missing runtime prerequisites: '+str(missing))
     assert 'firmware/firmware.ysfw' in normalized, 'Standalone EXE must embed its default firmware'
-    released = read_package(WORK/'release/YS4470-E2-V3.8-v2v4.ysfw')
+    released = read_package(WORK/'release/YS4470-E2-V3.8-beta7.ysfw')
     assert released.family == 'V3.8'
-    assert released.image_sha256 == 'da35f4968038801ddfe5d3528fb45d59df644ee80350a940e8c76a9e8d264c01'
+    assert released.image_sha256 == '4bbe238926b32bd2fc0e73218b720ba00745e7280f7a8c1f68b0f8a6cf7b9fc2'
     factory = (ROOT/'original-firmware/V3.8/f1c100s.bin').read_bytes()
     data = patch.load_patch(ROOT/'patcher/patch-data.json')
     off = data['application_flash_offset']
@@ -91,10 +93,10 @@ def main():
         assert bytes(transport.raw) == before[:off]+released.image+before[off+len(factory):]
         engine.restore(run/'backup-before.bin', approved=True)
         assert bytes(transport.raw) == before
-        # Upgrade path of the current user: beta.5 app already installed -> beta.6, from a fresh backup
-        # store, then restore back to beta.5. The beta.5 package is a pinned input (not rebuilt here).
-        beta4 = read_package(WORK/'inputs/YS4470-E2-V3.8-vprofiles.ysfw')
-        assert beta4.image_sha256 == 'f477c1acf54704817410c165f495d7c48db007e14160bda08aff9c5e0d57b497'
+        # Upgrade path of the current user: beta.6 app already installed -> beta.7, from a fresh backup
+        # store, then restore back to beta.6. The beta.6 package is a pinned input (not rebuilt here).
+        beta4 = read_package(WORK/'inputs/YS4470-E2-V3.8-v2v4.ysfw')
+        assert beta4.image_sha256 == 'da35f4968038801ddfe5d3528fb45d59df644ee80350a940e8c76a9e8d264c01'
         with_own = before[:off]+beta4.image+before[off+len(factory):]
         upgrade_transport = FakeTransport(with_own)
         upgrade = Engine(data, scratch/'upgrade-backups', lambda _:upgrade_transport)
@@ -106,7 +108,7 @@ def main():
     report['same_exe_verified_with_two_external_packages']=True
     report['released_firmware_simulated_install_and_restore']=True
     report['ownprotocol_update_from_fresh_backup_store_and_restore']=True
-    report['upgrade_from_beta5_app_and_restore']=True
+    report['upgrade_from_beta6_app_and_restore']=True
     report['runtime_components_checked']=expected;report['release_has_no_personal_backup']=True
     report['physical_device_operations']=0;report['gui_visual_check']='Not established by automated desktop control; compiled resource/Tcl checks and source inspection only.'
     (WORK/'release/build-validation.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')

@@ -1,7 +1,7 @@
 # YS-4470 reusable Windows installer
 
 Open `YS4470-Installer.exe`. It contains the V3.8 E2 ownprotocol + diode-volume
-+ diode fixed-range + Beta Diode v2/v4 (beta.6) firmware, Python runtime and tools. The EXE works on its own, including after
++ diode fixed-range + Beta Diode v2/v4 + value-band tones and current/mAh correction (beta.7) firmware, Python runtime and tools. The EXE works on its own, including after
 copying only that file into Downloads. No extraction, Python setup or firmware
 selection is required. Connect the meter in FEL mode and choose Install.
 The Beta Diode button alternates v2 and v4 (see RELEASE-NOTES.md).
