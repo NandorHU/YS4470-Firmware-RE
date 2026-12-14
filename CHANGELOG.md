@@ -1,3 +1,11 @@
+# [2.0.0-beta.7](https://github.com/NandorHU/YS4470-Firmware-RE/releases/tag/installer-v2.0.0-beta.7) — December 14, 2026
+
+- Added seven pitch bands for diode and resistance feedback. Lower readings sound higher.
+- Enabled Highspeed on entry to diode mode. Beta Diode starts at v2 with 30% diode volume.
+- Applied the range-3 factor and zero offset once per sample so the display, mAh counter and scope share one corrected current reading.
+- Directed range calibration writes to the main meter at `0x82`.
+- The project owner tested beta.7 on a real YS-4470 and reports good results. Reference current accuracy remains unverified.
+
 # 2.0.0-beta.6-v2v4 — November 20, 2026
 
 - Standalone Windows installer with embedded firmware; no separate factory-image download or personal firmware input required.

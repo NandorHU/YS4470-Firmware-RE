@@ -1,14 +1,24 @@
 # YS-4470 — project status
 
-Updated November 20, 2026.
+Updated December 14, 2026.
 
-## Current beta: practical responsiveness breakthrough
+## Current release · [2.0.0-beta.7](https://github.com/NandorHU/YS4470-Firmware-RE/releases/tag/installer-v2.0.0-beta.7)
 
-The current release is **2.0.0-beta.6-v2v4**. The project owner reports substantially faster real-device operation than earlier builds, with near-instant audible feedback. This is an owner-observed improvement; no numerical latency or full accuracy qualification is claimed.
+The project owner tested this build on a physical YS-4470 and reports that it works well. The [Windows installer](https://github.com/NandorHU/YS4470-Firmware-RE/releases/download/installer-v2.0.0-beta.7/YS4470-Installer-2.0.0-beta.7.exe) includes the V3.8 E2 firmware. See the [installation steps](README.md#install) and [tone guide](README.md#tone-guide).
 
-The [standalone Windows EXE](https://github.com/NandorHU/YS4470-Firmware-RE/releases/tag/installer-v2.0.0-beta.6-v2v4) embeds its firmware. Installation does not require obtaining a factory image or building a personalized firmware file. It checks compatibility, confirms full automatic backups, guards application-sector writes and verifies complete readback.
+- Seven pitch bands cover diode and resistance feedback. Highspeed turns on when entering diode mode. Defaults are v2 and 30% diode volume.
+- The main meter receives the range calibration write. The range-3 factor and zero offset are applied once per sample, before display, mAh accumulation and scope rendering.
+- Compare current readings against a reference instrument across range changes and check accumulated mAh over a timed load test. These checks remain open.
 
-## What changed
+[Beta.7 builder and validation files](https://github.com/NandorHU/YS4470-Firmware-RE/tree/re/2026-12-10-meterfix-bandtones/contributions/COORD-ADC-CADENCE/bandtones)
+
+Application SHA-256 (firmware application only)
+
+`4bbe238926b32bd2fc0e73218b720ba00745e7280f7a8c1f68b0f8a6cf7b9fc2`
+
+## Beta.6 speed improvements retained in beta.7
+
+The project owner reported near-instant diode response and sound on hardware.
 
 - ownprotocol-style polling reduces host-side waiting between requests.
 - Diode configuration uses `59 00` in place of `5a`, interpreted from firmware usage as a fixed-range request replacing autorange.
@@ -16,7 +26,7 @@ The [standalone Windows EXE](https://github.com/NandorHU/YS4470-Firmware-RE/rele
 - v4 adds an early contact tone and evaluates subsequent reading trends. Early sound and a stable displayed measurement are different events.
 - Beta Diode selects v2 or v4; power-on defaults to v2.
 
-Source and replay evidence: [diode v2/v4 branch](https://github.com/NandorHU/YS4470-Firmware-RE/tree/re/2026-11-20-diode-v2v4). The release records ARM926 replays, simulated installation/update/restore and compiled Windows self-tests. Emulation does not establish the measuring chip's analog behavior.
+Source and replay evidence: [diode v2/v4 branch](https://github.com/NandorHU/YS4470-Firmware-RE/tree/re/2026-11-20-diode-v2v4). The beta.6 release records ARM926 replays, simulated installation/update/restore and compiled Windows self-tests. Emulation does not establish the measuring chip's analog behavior.
 
 ## Remaining work
 
