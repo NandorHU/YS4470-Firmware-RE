@@ -1,5 +1,8 @@
 **The project is over for now.** The device broke down while I was measuring DC voltage (VDC). If I have time to repair it in 2027, I might continue the project.
 
+> [!WARNING]
+> **USB isolation recommended.** My YS-4470 was connected to a PC via USB and powered by a bench supply when it failed. The cause is still unknown. As a precaution, I recommend using a compatible galvanic USB isolator between the PC and the meter to reduce the risk of ground loops through USB. Other connections can still create a shared ground.
+
 <p align="center">
   <img src="assets/ys4470-banner.svg" alt="YS-4470 — Hear the difference." width="1200">
 </p>
