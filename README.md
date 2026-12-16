@@ -1,4 +1,4 @@
-**This project has ended.** My YS-4470 failed while I was measuring DC voltage. I suspect the 64-pin IC on the measurement board failed. I haven’t been able to identify it or find a preprogrammed replacement. If it runs custom firmware, a blank chip alone won’t restore the meter. I’ve decided to stop development.
+**This project has ended.** My YS-4470 failed while I was measuring DC voltage. I suspect the 64-pin measurement controller failed. One possible match is the HYCON HY12P65-L064, a one-time programmable multimeter controller, but I haven’t confirmed the exact part. I couldn’t find a preprogrammed replacement. A blank chip would still need compatible firmware, so I’ve decided to stop development.
 
 > [!WARNING]
 > **We strongly recommend using a compatible galvanic USB isolator whenever you connect the YS-4470 to a PC.** This reduces the risk of ground loops through USB, though other connections can still create a shared ground.
