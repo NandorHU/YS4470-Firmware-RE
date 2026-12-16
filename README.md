@@ -1,3 +1,5 @@
+**The project is over for now.** The device broke down while I was measuring DC voltage (VDC). If I have time to repair it in 2027, I might continue the project.
+
 <p align="center">
   <img src="assets/ys4470-banner.svg" alt="YS-4470 — Hear the difference." width="1200">
 </p>
