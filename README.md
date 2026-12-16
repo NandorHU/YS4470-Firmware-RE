@@ -1,4 +1,4 @@
-**The project is over for now.** The device broke down while I was measuring DC voltage (VDC). If I have time to repair it in 2027, I might continue the project.
+**This project has ended.** My YS-4470 failed while I was measuring DC voltage. I suspect the 64-pin IC on the measurement board failed. I haven’t been able to identify it or find a preprogrammed replacement. If it runs custom firmware, a blank chip alone won’t restore the meter. I’ve decided to stop development.
 
 > [!WARNING]
 > **We strongly recommend using a compatible galvanic USB isolator whenever you connect the YS-4470 to a PC.** This reduces the risk of ground loops through USB, though other connections can still create a shared ground.
