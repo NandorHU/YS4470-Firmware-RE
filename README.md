@@ -1,4 +1,4 @@
-**This project has ended.** My YS-4470 failed while I was measuring DC voltage. I suspect the 64-pin measurement controller failed. One possible match is the HYCON HY12P65-L064, a one-time programmable multimeter controller, but I haven’t confirmed the exact part. I couldn’t find a preprogrammed replacement. A blank chip would still need compatible firmware, so I’ve decided to stop development.
+**This project has ended.** My YS-4470 failed while I was measuring DC voltage. I suspect the 64-pin measurement controller failed. The SDIC SD7501, SDIC SD7502 and HYCON HY12P65-L064 are possible candidates. I couldn’t confirm the original part or find a preprogrammed replacement. A blank chip would still need compatible firmware and calibration, so I’ve decided to stop development.
 
 > [!WARNING]
 > **We strongly recommend using a compatible galvanic USB isolator whenever you connect the YS-4470 to a PC.** This reduces the risk of ground loops through USB, though other connections can still create a shared ground.
@@ -84,6 +84,8 @@ The owner tested beta.7 on hardware. Current accuracy still needs comparison wit
 The root 1.0 builder and older patch scripts are historical tools. Keep full-flash backups, calibration data and device logs private.
 
 ## Magyarul
+
+**A projekt véget ért.** Egyenfeszültség mérése közben meghibásodott a YS-4470-em. Gyanúm szerint a 64 lábú mérővezérlő ment tönkre. Az SDIC SD7501, az SDIC SD7502 és a HYCON HY12P65-L064 is szóba jöhet. A pontos típust nem sikerült azonosítanom, és előre programozott cserealkatrészt sem találtam. Egy üres chiphez még megfelelő firmware és kalibrálás is kellene, ezért lezártam a fejlesztést.
 
 **A beta.7 valódi YS-4470-en tesztelve jól működik.** A korábbi gyorsításnak köszönhetően a diódamérés reakciója és a hangjelzés közel azonnali. A kijelzett érték az első hang után még változhat.
 
